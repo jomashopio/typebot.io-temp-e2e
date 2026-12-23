@@ -1,0 +1,3 @@
+*.py text eol=lf
+typebot-monitor.* text eol=lf
+cloudflare/* text eol=lf

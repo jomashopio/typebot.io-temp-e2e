@@ -1,0 +1,38 @@
+#!/usr/bin/python3
+"""Restrict edge probes to the running monitor unit, HTTPS, and current Typebot DNS answers."""
+import ipaddress
+import pathlib
+import socket
+import subprocess
+import sys
+
+ranges = [ipaddress.ip_network(cidr) for cidr in "173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22".split()]
+group = "system.slice/typebot-monitor.service"
+if pathlib.Path("/proc/self/cgroup").read_text().strip() != "0::/" + group:
+    raise SystemExit("Expected the typebot monitor cgroup")
+state = pathlib.Path("/run/typebot-monitor-cf/addresses")
+
+def rule(action, address):
+    subprocess.run(["iptables", "-w", "5", action, "OUTPUT", "-o", "eth+", "-p", "tcp",
+                    "-d", str(ipaddress.IPv4Address(address)), "--dport", "443",
+                    "-m", "cgroup", "--path", group, "-j", "ACCEPT"], check=True)
+
+if state.exists():
+    for address in state.read_text().splitlines():
+        rule("-D", address)
+    state.unlink()
+
+if sys.argv[1] == "start":
+    addresses = set()
+    for name in ("chat.jomashop.com", "typebot-admin.jomashop.com"):
+        try:
+            for item in socket.getaddrinfo(name, 443, socket.AF_INET, socket.SOCK_STREAM):
+                address = ipaddress.ip_address(item[4][0])
+                if any(address in network for network in ranges):
+                    addresses.add(address)
+        except OSError:
+            continue
+    with state.open("w") as dest:
+        for address in sorted(addresses):
+            rule("-I", address)
+            print(address, file=dest, flush=True)

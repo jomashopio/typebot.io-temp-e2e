@@ -1,0 +1,19 @@
+[Unit]
+Description=Record Typebot uptime and sanitized Nurix failures
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/typebot-monitor/typebot_monitor.py
+TimeoutStartSec=50
+UMask=0077
+StateDirectory=typebot-monitor
+StateDirectoryMode=0700
+LogsDirectory=typebot-monitor
+LogsDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/typebot-monitor /var/log/typebot-monitor
