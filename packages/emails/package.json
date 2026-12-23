@@ -25,14 +25,14 @@
     "@typebot.io/env": "workspace:*",
     "effect": "4.0.0-beta.38",
     "nodemailer": "^9.0.1",
-    "react-email": "^4.2.8",
     "@react-email/render": "^1.2.1",
     "@typebot.io/lib": "workspace:*",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
-    "@react-email/preview-server": "^4.2.8",
+    "@react-email/ui": "6.11.21",
+    "react-email": "6.11.21",
     "dotenv-cli": "^8.0.0",
     "@types/react": "^19.2.14",
     "@types/nodemailer": "^8.0.0"
