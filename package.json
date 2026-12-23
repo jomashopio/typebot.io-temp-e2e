@@ -152,6 +152,9 @@
     "sharp",
     "inngest-cli"
   ],
+  "overrides": {
+    "next": "^16.5.3"
+  },
   "patchedDependencies": {
     "dify-ai-provider@1.1.0": "patches/dify-ai-provider@1.1.0.patch"
   }

@@ -21,6 +21,12 @@
           "command": "next dev -p 3001"
         }
       },
+      "build": {
+        "dependsOn": [
+          "^build",
+          "^typecheck"
+        ]
+      },
       "typecheck": {
         "executor": "nx:run-commands",
         "inputs": [
@@ -90,8 +96,7 @@
     "@typebot.io/user": "workspace:*",
     "cors": "^2.8.5",
     "google-spreadsheet": "^4.1.4",
-    "next": "^16.2.9",
-    "nextjs-cors": "^2.1.2",
+    "next": "^16.5.3",
     "nodemailer": "^9.0.1",
     "openai": "^6.9.1",
     "react": "^19.2.4",

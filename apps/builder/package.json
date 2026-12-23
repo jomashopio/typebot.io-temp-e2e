@@ -18,6 +18,12 @@
           }
         ]
       },
+      "build": {
+        "dependsOn": [
+          "^build",
+          "^typecheck"
+        ]
+      },
       "typecheck": {
         "executor": "nx:run-commands",
         "inputs": [
@@ -142,10 +148,9 @@
     "micro-cors": "^0.1.1",
     "motion": "^12.23.25",
     "nanoid": "^5.1.5",
-    "next": "^16.2.9",
+    "next": "^16.5.3",
     "next-auth": "^5.0.0-beta.32",
     "next-themes": "^0.4.6",
-    "nextjs-cors": "^2.1.2",
     "nodemailer": "^9.0.1",
     "nuqs": "^2.3.2",
     "openai": "^6.9.1",
